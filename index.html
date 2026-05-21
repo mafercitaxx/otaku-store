@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Otaku Store</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body{
+            background:#111;
+            color:white;
+        }
+
+        /* ===== MENU ===== */
+
+        header{
+            background:#1a1a1a;
+            padding:20px;
+            position:sticky;
+            top:0;
+            z-index:1000;
+            box-shadow:0px 0px 10px #ff0055;
+        }
+
+        nav{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .logo{
+            font-size:35px;
+            color:#ff0055;
+            font-weight:bold;
+        }
+
+        nav ul{
+            display:flex;
+            list-style:none;
+        }
+
+        nav ul li{
+            margin-left:25px;
+        }
+
+        nav ul li a{
+            text-decoration:none;
+            color:white;
+            font-size:18px;
+            transition:0.3s;
+        }
+
+        nav ul li a:hover{
+            color:#ff0055;
+        }
+
+        /* ===== INICIO ===== */
+
+        .inicio{
+            height:100vh;
+            background:url('imagenes/fondo.jpg');
+            background-size:cover;
+            background-position:center;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            padding:20px;
+        }
+
+        .contenido-inicio{
+            background:rgba(0,0,0,0.7);
+            padding:40px;
+            border-radius:20px;
+            animation: aparecer 2s;
+        }
+
+        @keyframes aparecer{
+            from{
+                opacity:0;
+                transform:translateY(-50px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0px);
+            }
+        }
+
+        .contenido-inicio h1{
+            font-size:60px;
+            color:#ff0055;
+        }
+
+        .contenido-inicio p{
+            font-size:22px;
+            margin-top:20px;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:25px;
+            padding:15px 30px;
+            background:#ff0055;
+            color:white;
+            text-decoration:none;
+            border-radius:10px;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:white;
+            color:#ff0055;
+            transform:scale(1.1);
+        }
+
+        /* ===== PRODUCTOS ===== */
+
+        .productos{
+            padding:70px 20px;
+            text-align:center;
+        }
+
+        .productos h2{
+            font-size:45px;
+            color:#ff0055;
+            margin-bottom:40px;
+        }
+
+        .contenedor-productos{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:25px;
+        }
+
+        .card{
+            background:#1f1f1f;
+            border-radius:15px;
+            overflow:hidden;
+            box-shadow:0px 0px 10px #ff0055;
+            transition:0.4s;
+        }
+
+        .card:hover{
+            transform:translateY(-10px) scale(1.03);
+        }
+
+        .card img{
+            width:100%;
+            height:300px;
+            object-fit:cover;
+        }
+
+        .card h3{
+            margin:15px 0;
+            color:#ff0055;
+        }
+
+        .card p{
+            padding:0 15px 20px;
+        }
+
+        /* ===== SERVICIOS ===== */
+
+        .servicios{
+            padding:70px 20px;
+            background:#181818;
+            text-align:center;
+        }
+
+        .servicios h2{
+            font-size:45px;
+            color:#ff0055;
+            margin-bottom:40px;
+        }
+
+        .servicios-container{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:25px;
+        }
+
+        .servicio{
+            background:#222;
+            padding:30px;
+            border-radius:15px;
+            transition:0.4s;
+            box-shadow:0px 0px 10px #ff0055;
+        }
+
+        .servicio:hover{
+            background:#ff0055;
+            transform:scale(1.05);
+        }
+
+        .servicio h3{
+            margin-bottom:15px;
+        }
+
+        /* ===== CONTACTO ===== */
+
+        .contacto{
+            padding:70px 20px;
+            text-align:center;
+        }
+
+        .contacto h2{
+            font-size:45px;
+            color:#ff0055;
+            margin-bottom:20px;
+        }
+
+        .telefono{
+            font-size:22px;
+            margin-bottom:20px;
+        }
+
+        .whatsapp{
+            display:inline-block;
+            background:#25D366;
+            color:white;
+            padding:15px 30px;
+            border-radius:10px;
+            text-decoration:none;
+            font-size:20px;
+            transition:0.3s;
+        }
+
+        .whatsapp:hover{
+            transform:scale(1.1);
+        }
+
+        iframe{
+            width:100%;
+            height:400px;
+            border:none;
+            margin-top:30px;
+            border-radius:15px;
+        }
+
+        /* ===== FOOTER ===== */
+
+        footer{
+            background:black;
+            text-align:center;
+            padding:20px;
+            margin-top:40px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ===== MUSICA ===== -->
+
+    <audio autoplay controls loop>
+        <source src="musica/anime.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ===== MENU ===== -->
+
+    <header>
+
+        <nav>
+
+            <div class="logo">
+                Otaku Store
+            </div>
+
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- ===== INICIO ===== -->
+
+    <section class="inicio" id="inicio">
+
+        <div class="contenido-inicio">
+
+            <h1>Bienvenido a Otaku Store</h1>
+
+            <p>
+                La mejor tienda anime de México.
+                Encuentra mangas, figuras, posters,
+                funkos y artículos exclusivos de
+                Naruto, One Piece, Dragon Ball,
+                Demon Slayer y muchos más.
+            </p>
+
+            <a href="#productos" class="btn">
+                Ver Productos
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- ===== PRODUCTOS ===== -->
+
+    <section class="productos" id="productos">
+
+        <h2>Productos Anime</h2>
+
+        <div class="contenedor-productos">
+
+            <div class="card">
+                <img src="imagenes/naruto.jpg">
+
+                <h3>Figuras Naruto</h3>
+
+                <p>
+                    Figuras premium de Naruto y Akatsuki.
+                </p>
+            </div>
+
+            <div class="card">
+                <img src="imagenes/onepiece.jpg">
+
+                <h3>Mangas One Piece</h3>
+
+                <p>
+                    Colección de mangas y pósters.
+                </p>
+            </div>
+
+            <div class="card">
+                <img src="imagenes/dragonball.jpg">
+
+                <h3>Dragon Ball</h3>
+
+                <p>
+                    Playeras, figuras y funkos exclusivos.
+                </p>
+            </div>
+
+            <div class="card">
+                <img src="imagenes/demonslayer.jpg">
+
+                <h3>Demon Slayer</h3>
+
+                <p>
+                    Productos edición limitada anime.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===== SERVICIOS ===== -->
+
+    <section class="servicios" id="servicios">
+
+        <h2>Nuestros Servicios</h2>
+
+        <div class="servicios-container">
+
+            <div class="servicio">
+                <h3>Envíos a Todo México</h3>
+
+                <p>
+                    Entregas rápidas y seguras.
+                </p>
+            </div>
+
+            <div class="servicio">
+                <h3>Productos Originales</h3>
+
+                <p>
+                    Calidad premium garantizada.
+                </p>
+            </div>
+
+            <div class="servicio">
+                <h3>Atención por WhatsApp</h3>
+
+                <p>
+                    Atención personalizada 24/7.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===== CONTACTO ===== -->
+
+    <section class="contacto" id="contacto">
+
+        <h2>Contacto</h2>
+
+        <p class="telefono">
+            Teléfono: +52 7551243542
+        </p>
+
+        <!-- BOTON WHATSAPP -->
+
+        <a class="whatsapp"
+           href="https://wa.me/527551243542"
+           target="_blank">
+
+            Chatear por WhatsApp
+
+        </a>
+
+        <!-- GOOGLE MAPS -->
+
+        <iframe
+        src="https://maps.google.com/maps?q=infonavit%20zihuatanejo%20calle%20amatista&t=&z=13&ie=UTF8&iwloc=&output=embed">
+        </iframe>
+
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+
+    <footer>
+
+        <p>
+            © 2026 Otaku Store | Página Anime
+        </p>
+
+    </footer>
+
+</body>
+</html>
+</html>
